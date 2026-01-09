@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<!-- =========================================================
+* Sneat - Bootstrap 5 HTML Admin Template - Pro | v1.0.0
+==============================================================
+
+* Product Page: https://themeselection.com/products/sneat-bootstrap-html-admin-template/
+* Created by: ThemeSelection
+* License: You must have a valid license purchased in order to legally use the theme for your project.
+* Copyright ThemeSelection (https://themeselection.com)
+
+=========================================================
+ -->
+<!-- beautify ignore:start -->
+<html
+  lang="en"
+  class="light-style layout-menu-fixed"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="../assets/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"
+    />
+
+    <title>AZ Airlines — Home</title>
+
+    <meta name="description" content="" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+
+    <!-- Page CSS -->
+    <style>
+      :root{--az-blue:#0b5ed7;--az-dark:#073a7a;--az-light:#e8f0ff;--muted:#6c757d}
+      .hero{background:linear-gradient(135deg,var(--az-light),#f5fbff);padding:46px 0;border-radius:12px;margin-bottom:30px}
+      .hero-inner{display:flex;gap:24px;align-items:center;justify-content:space-between}
+      .hero-left h1{font-size:2.4rem;color:var(--az-dark);margin:0 0 8px}
+      .hero-left .lead{color:var(--muted);margin-bottom:18px}
+      .hero-ctas .btn{margin-right:10px}
+      .btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;border:1px solid transparent}
+      .btn.primary{background:var(--az-blue);color:#fff}
+      .btn.primary.large{padding:12px 22px;font-weight:600}
+      .btn.outline{background:transparent;color:var(--az-blue);border-color:var(--az-blue)}
+      .booking-card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(11,94,215,0.08);width:420px}
+      .booking-card .field{margin-bottom:10px}
+      .booking-card label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px}
+      .booking-card input,.booking-card select{width:100%;padding:9px;border:1px solid #e6eefb;border-radius:6px}
+      .form-actions{text-align:right;margin-top:8px}
+      .mt-section{margin-top:18px}
+      .cards-grid .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+      .card-destination{background:#fff;padding:14px;border-radius:8px;box-shadow:0 6px 18px rgba(11,94,215,0.05);text-align:center}
+      .card-destination .thumb{height:120px;background-size:cover;background-position:center;border-radius:6px;margin-bottom:10px}
+      .offers-grid{display:flex;gap:12px;flex-wrap:wrap}
+      .offer-card{background:#fff;padding:14px;border-radius:8px;flex:1;min-width:200px}
+      .why-choose .features{display:flex;gap:16px;flex-wrap:wrap}
+      .feature{background:#fff;padding:14px;border-radius:8px;flex:1;min-width:180px;text-align:center}
+      .feature .icon{font-size:28px;margin-bottom:8px}
+      .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px}
+      .footer-left .muted{color:var(--muted)}
+      .socials a{margin-right:10px;color:var(--az-dark);text-decoration:none}
+      @media(max-width:900px){.hero-inner{flex-direction:column}.booking-card{width:100%}}
+      .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:6px}
+      .kpi-card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 20px rgba(11,94,215,0.05);text-align:center}
+      .kpi-card h4{margin:0 0 6px;color:var(--az-dark);font-size:0.95rem}
+      .kpi-card strong{font-size:1.6rem;color:var(--az-blue);display:block;margin-bottom:4px}
+      .kpi-card .muted{color:var(--muted);font-size:0.85rem}
+      @media(max-width:800px){.kpi-grid{grid-template-columns:repeat(1,1fr)}}
+      .incidents-list{list-style:none;padding:0;margin:8px 0}
+      .incidents-list li{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:0 6px 14px rgba(11,94,215,0.03);color:var(--az-dark);font-size:0.95rem}
+
+      /* Header search & CTA */
+      .nav-search{padding:8px 10px;border-radius:8px;border:1px solid #e6eefb;background:#fff;min-width:220px}
+      .nav-search:focus{outline:none;box-shadow:0 0 0 4px rgba(11,94,215,0.08);border-color:var(--az-blue)}
+      .nav-actions .btn.primary{padding:8px 12px;border-radius:8px}
+      .cards-grid .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+      /* Pour les cards destinations */
+      .card-destination { position: relative; height: 220px; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.1); background-size: cover; background-position: center; transition: transform 0.3s ease; }
+      .card-destination:hover { transform: scale(1.05); }
+      .card-destination .overlay { position: absolute; bottom: 0; width: 100%; padding: 16px; background: rgba(255,255,255,0.75); color: #073a7a; }
+      .card-destination h3 { margin: 0 0 4px 0; font-size: 1.1rem; font-weight: 600; }
+      .card-destination p { margin: 0; font-size: 0.9rem; }
+      /* Pour les cards d'offres */
+      .offers-grid .offer-card { border-radius: 12px; padding: 20px; transition: transform 0.3s; } 
+      .offers-grid .offer-card:hover { transform: translateY(-5px); } .features .feature { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px; border-radius: 12px; background: #f5f9ff; }
+
+    </style>
+
+    <!-- Helpers -->
+    <script src="../assets/vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="../assets/js/config.js"></script>
+  </head>
+
+  <body>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <!-- Menu -->
+
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo">
+            <a href="index.html" class="app-brand-link">
+              <span class="app-brand-logo demo">
+                <img src="../assets/logo.png" alt="AZ Airlines" style="height:40px; width:auto; object-fit:contain;" />
+              </span>
+              <span class="app-brand-text demo menu-text fw-bolder ms-2">AZ Airlines</span>
+            </a>
+
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1">
+            <!-- Dashboards -->
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div data-i18n="Dashboards">Dashboards</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item"><a href="index.html" class="menu-link"><div>In-Flight Experience</div></a></li>
+                <li class="menu-item"><a href="operations.html" class="menu-link"><div>Operations</div></a></li>
+                <li class="menu-item"><a href="customer-engagement.html" class="menu-link"><div>Loyalty Cards Analysis</div></a></li>
+                <li class="menu-item"><a href="personalization.html" class="menu-link"><div>Personalization</div></a></li>
+                <li class="menu-item"><a href="customer-communication.html" class="menu-link"><div>Customer Communication</div></a></li>
+                <li class="menu-item"><a href="churn-retention.html" class="menu-link"><div>Churn &amp; Retention</div></a></li>
+                <li class="menu-item"><a href="service_satisfaction.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+              </ul>
+            </li>
+
+            <!-- Machine Learning -->
+            <li class="menu-header small text-uppercase"><span class="menu-header-text">Machine Learning</span></li>
+            <li class="menu-item"><a href="in-flight-ml.html" class="menu-link"><div>In-Flight Experience ML</div></a></li>
+            <li class="menu-item"><a href="delay-prediction.html" class="menu-link"><div>Delay Prediction</div></a></li>
+            <li class="menu-item"><a href="customer-segmentation.html" class="menu-link"><div>Customer Segmentation and Prediction</div></a></li>
+            <li class="menu-item"><a href="personalization-ml.html" class="menu-link"><div>Service Personalization ML</div></a></li>
+            <li class="menu-item"><a href="communication-ml.html" class="menu-link"><div>Customer Communication ML</div></a></li>
+            <li class="menu-item"><a href="churn-prediction.html" class="menu-link"><div>Churn Prediction</div></a></li>
+            <li class="menu-item"><a href="absa.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+
+            <!-- Pages -->
+
+
+
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text">Pages</span>
+            </li>
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-dock-top"></i>
+                <div data-i18n="Account Settings">Account Settings</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item">
+                  <a href="pages-account-settings-account.html" class="menu-link">
+                    <div data-i18n="Account">Account</div>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a href="pages-account-settings-notifications.html" class="menu-link">
+                    <div data-i18n="Notifications">Notifications</div>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a href="pages-account-settings-connections.html" class="menu-link">
+                    <div data-i18n="Connections">Connections</div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
+                <div data-i18n="Authentications">Authentications</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item">
+                  <a href="auth-login-basic.html" class="menu-link" target="_blank">
+                    <div data-i18n="Basic">Login</div>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a href="auth-register-basic.html" class="menu-link" target="_blank">
+                    <div data-i18n="Basic">Register</div>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a href="auth-forgot-password-basic.html" class="menu-link" target="_blank">
+                    <div data-i18n="Basic">Forgot Password</div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Tables -->
+            <li class="menu-header small text-uppercase"><span class="menu-header-text">Tables</span></li>
+            <li class="menu-item">
+              <a href="tables-basic.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-table"></i>
+                <div>Datatables</div>
+              </a>
+            </li>
+          </ul>
+        </aside>
+        <!-- / Menu -->
+
+        <!-- Layout container -->
+        <div class="layout-page">
+<!-- Navbar -->
+<nav class="layout-navbar container-xxl navbar navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+  <div class="d-flex align-items-center w-100 justify-content-between">
+    <!-- Left: Brand -->
+    <a href="index.html" class="brand d-flex align-items-center" style="text-decoration:none;">
+      <img src="../assets/logo.png" alt="AZ Airlines" style="height:48px; width:auto; margin-right:12px; object-fit:contain;" />
+      <span style="font-weight:700; color:#0b5ed7; font-size:1.05rem;">AZ Airlines</span>
+    </a>
+
+    <!-- Right: Navigation & Search -->
+    <div class="d-flex align-items-center gap-3">
+      <!-- Top nav links (desktop only) -->
+      <nav class="top-nav d-none d-md-flex" style="gap:16px;">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#flights" class="nav-link">Flights</a>
+        <a href="#destinations" class="nav-link">Destinations</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Search box -->
+      <div class="search-box d-flex align-items-center">
+        <input class="nav-search" type="text" placeholder="Search flights, destinations..." aria-label="Search" />
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- / Navbar -->
+
+
+          <!-- Content wrapper -->
+          <div class="content-wrapper">
+            <!-- Content -->
+
+            <div class="container-xxl flex-grow-1 container-p-y">
+              <div class="row">
+                <div class="col-12 mb-4">
+                  <div class="welcome-banner" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:8px;background:linear-gradient(90deg,var(--az-light),#ffffff);">
+                    <div style="flex:1">
+                      <h3 style="margin:0;color:var(--az-dark);">Welcome to AZ Airlines</h3>
+                      <p style="margin:4px 0 0;color:var(--muted)">Fast bookings, real-time updates, and helpful travel tools.</p>
+                    </div>
+                    <div><a href="#booking" class="btn primary" style="padding:8px 14px;">Book Now</a></div>
+                  </div>
+                </div> 
+                <div class="col-lg-4 col-md-4 order-1">
+                  <div class="row">
+
+                  </div>
+                </div>
+
+
+              </div>
+
+
+
+
+
+              </div>
+
+              <div class="hero">
+                <div class="hero-inner container-xxl">
+                  <div class="hero-left">
+                    <h1>Fly with Comfort &amp; Safety</h1>
+                    <p class="lead">Book affordable flights to the destinations you love. Simple, fast and secure bookings with AZ Airlines.</p>
+                    <div class="hero-ctas">
+                      <a class="btn primary" href="#booking">Book a Flight</a>
+                      <a class="btn outline" href="#destinations">View Destinations</a>
+                    </div>
+                  </div>
+
+                  <div class="booking-card" id="booking">
+                    <form id="searchForm">
+                      <div class="row">
+                        <div class="field">
+                          <label>From</label>
+                          <input type="text" name="from" placeholder="Origin city or airport" required />
+                        </div>
+                        <div class="field">
+                          <label>To</label>
+                          <input type="text" name="to" placeholder="Destination city or airport" required />
+                        </div>
+                        <div class="field">
+                          <label>Depart</label>
+                          <input type="date" name="depart" required />
+                        </div>
+                        <div class="field">
+                          <label>Return <small>(optional)</small></label>
+                          <input type="date" name="return" />
+                        </div>
+                        <div class="field small">
+                          <label>Passengers</label>
+                          <select name="passengers">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                          </select>
+                        </div>
+                        <div class="field small">
+                          <label>Class</label>
+                          <select name="class">
+                            <option>Economy</option>
+                            <option>Premium Economy</option>
+                            <option>Business</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-actions">
+                        <button type="submit" class="btn primary large">Search Flights</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+<main class="container-xxl mt-section">
+
+<!-- Popular Destinations -->
+<section id="destinations" class="cards-grid mt-5">
+  <h2 class="section-title">Popular Destinations</h2>
+  <div class="grid">
+    <article class="card-destination" style="background-image:url('https://media.gq-magazine.co.uk/photos/5d13a9c2976fa37177f3b040/4:3/w_1704,h_1278,c_limit/hp-gq-6dec18_istock_.jpg');">
+      <div class="overlay">
+        <h3>New York</h3>
+        <p>Non-stop flights, excellent connections.</p>
+      </div>
+    </article>
+    <article class="card-destination" style="background-image:url('https://res.cloudinary.com/dtljonz0f/image/upload/c_fill,w_3840,g_auto/f_auto/q_auto:eco/v1/londres-shutterstock_583939735_zxwj4p?_a=BAVAZGGf0');">
+      <div class="overlay">
+        <h3>London</h3>
+        <p>Comfortable service and great lounges.</p>
+      </div>
+    </article>
+    <article class="card-destination" style="background-image:url('https://media.istockphoto.com/id/467829216/photo/dubai-marina.jpg?s=612x612&w=0&k=20&c=5KNh7wGSoP9i-UJzT-LtUfXgLHKKoBlPAK67R0LHRQY=');">
+      <div class="overlay">
+        <h3>Dubai</h3>
+        <p>Premium experiences and excellent connectivity.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Special Offers -->
+<section id="offers" class="offers mt-5">
+  <h2 class="section-title">Special Offers</h2>
+  <div class="offers-grid">
+    <div class="offer-card" style="background: linear-gradient(135deg, #6fb1fc, #d1e7ff); color: #073a7a;">
+      <h4>Weekend Escape - 20% Off</h4>
+      <p>Limited time offer on short-haul routes.</p>
+      <a href="#booking" class="btn outline" style="border-color:#073a7a; color:#073a7a;">Book Now</a>
+    </div>
+    <div class="offer-card" style="background: linear-gradient(135deg, #80c1ff, #e0f3ff); color: #073a7a;">
+      <h4>Early Bird - Up to 30% Off</h4>
+      <p>Save more when you book early.</p>
+      <a href="#booking" class="btn outline" style="border-color:#073a7a; color:#073a7a;">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose AZ Airlines -->
+<section class="why-choose mt-5">
+  <h2 class="section-title">Why Choose AZ Airlines</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="icon" style="font-size:32px; background:#d1e7ff; padding:12px; border-radius:50%;">✈️</div>
+      <h4>Wide Network</h4>
+      <p>Reliable flights to 200+ destinations.</p>
+    </div>
+    <div class="feature">
+      <div class="icon" style="font-size:32px; background:#d1e7ff; padding:12px; border-radius:50%;">🛡️</div>
+      <h4>Safety First</h4>
+      <p>Highest safety standards and trained crew.</p>
+    </div>
+    <div class="feature">
+      <div class="icon" style="font-size:32px; background:#d1e7ff; padding:12px; border-radius:50%;">💺</div>
+      <h4>Comfort</h4>
+      <p>Modern fleet and comfortable cabins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Incidents -->
+<section id="incidents" class="incidents mt-5">
+  <h2 class="section-title">Recent In-Flight Incidents</h2>
+  <ul class="incidents-list">
+    <li style="background:#f5f9ff; color:#073a7a;"><strong>AB123</strong> — NYC - LAX: WiFi outage (42 passengers) — <time datetime="2025-12-20">2025-12-20</time></li>
+    <li style="background:#f5f9ff; color:#073a7a;"><strong>CD456</strong> — LHR - DXB: Meal delay (18 passengers) — <time datetime="2025-12-22">2025-12-22</time></li>
+    <li style="background:#f5f9ff; color:#073a7a;"><strong>EF789</strong> — SIN - HKG: Seat malfunction (5 passengers) — <time datetime="2025-12-23">2025-12-23</time></li>
+  </ul>
+</section>
+
+</main>
+
+            <!-- / Content -->
+
+            <!-- Footer -->
+            <footer class="content-footer footer bg-footer-theme">
+              <div class="container-xxl footer-inner">
+                <div class="footer-left">
+                  <img src="../assets/logo.png" alt="AZ Airlines" style="height:40px; margin-bottom:8px;" />
+                  <p class="muted">AZ Airlines — We connect people to the places they love.</p>
+                  <div class="socials">
+                    <a href="#" aria-label="twitter">Twitter</a>
+                    <a href="#" aria-label="facebook">Facebook</a>
+                    <a href="#" aria-label="instagram">Instagram</a>
+                  </div>
+                </div>
+                <div class="footer-right">
+                  <div class="links">
+                    <a href="#">Customer Support</a>
+                    <a href="#">Baggage</a>
+                    <a href="#">Corporate</a>
+                  </div>
+                  <div class="copyright">© <span id="year"></span> AZ Airlines. All rights reserved.</div>
+                </div>
+              </div>
+            </footer>
+            <!-- / Footer -->
+
+            <div class="content-backdrop fade"></div>
+            <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+          </div>
+          <!-- Content wrapper -->
+        </div>
+        <!-- / Layout page -->
+      </div>
+
+      <!-- Overlay -->
+      <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+    <!-- / Layout wrapper -->
+
+
+
+    <script>
+      // AZ Airlines - simple booking form handler
+      document.addEventListener('DOMContentLoaded', function(){
+        var form = document.getElementById('searchForm');
+        if(form){
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            var from = form.from.value || '(unknown)';
+            var to = form.to.value || '(unknown)';
+            alert('Searching flights: ' + from + ' → ' + to + '. (This is a demo UI)');
+          });
+        }
+      });
+    </script>
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../assets/vendor/js/bootstrap.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="../assets/vendor/js/menu.js"></script>
+    <!-- endbuild -->
+
+    <!-- Vendors JS -->
+    <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+    <!-- Main JS -->
+    <script src="../assets/js/main.js"></script>
+
+    <!-- Page JS -->
+    <script src="../assets/js/dashboards-analytics.js"></script>
+
+    <!-- Place this tag in your head or just before your close body tag. -->
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+  </body>
+</html>

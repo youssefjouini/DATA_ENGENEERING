@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Système de Recommandation Client - AIRLINE DASHBOARD</title>
+    <style>
+        /* Couleurs et Typographie Aérienne */
+        :root {
+            --color-primary: #005A9C; /* Bleu Marine Profond (Confiance) */
+            --color-secondary: #00AEEF; /* Bleu Ciel (Voyage) */
+            --color-background: #F8F9FA; /* Gris Clair, Propre */
+            --color-success: #28A745;
+            --color-warning: #FFC107;
+            --color-danger: #DC3545;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--color-background); 
+            color: #333; 
+            padding: 40px 20px; 
+            line-height: 1.6;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: auto; 
+            background: white; 
+            padding: 30px 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+            border-top: 5px solid var(--color-primary); /* Bandeau bleu marine */
+        }
+
+        /* En-têtes */
+        h1 { 
+            color: var(--color-primary); 
+            font-size: 2.2em; 
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        h2 { 
+            color: var(--color-secondary); 
+            font-size: 1.5em; 
+            border-bottom: 1px solid #EEE;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        /* Formulaire */
+        #recoForm {
+            background-color: #f0f8ff; /* Très léger bleu pour les inputs */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group label { 
+            display: block; 
+            font-weight: 600; 
+            color: var(--color-primary);
+            margin-bottom: 3px;
+        }
+        .input-group input { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #CCC; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            border-color: var(--color-secondary);
+            outline: none;
+        }
+        .form-actions {
+            grid-column: 1 / 3; /* Le bouton prend toute la largeur */
+            text-align: center;
+        }
+        button { 
+            padding: 12px 30px; 
+            background-color: var(--color-primary); 
+            color: white; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #004780;
+            transform: translateY(-1px);
+        }
+
+        /* Zone de Résultat (Fiche Client) */
+        #resultat { 
+            margin-top: 25px; 
+            padding: 25px; 
+            border: 2px solid var(--color-secondary); 
+            border-radius: 10px; 
+            background-color: #FFFFFF;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #EEE;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label { font-weight: 600; color: var(--color-primary); }
+        .result-value { font-weight: bold; font-size: 1.1em; }
+        
+        /* Styles spécifiques aux résultats */
+        #cluster_id { color: var(--color-primary); }
+        #action_recommandee { 
+            color: var(--color-success); /* L'action est une solution positive */
+            font-size: 1.2em;
+        }
+        #satisfaction_future { 
+            color: var(--color-warning); 
+            font-size: 1.2em;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✈️ Tableau de Bord du Système de Recommandation</h1>
+        <p>Le modèle de Régression Logistique (F1: 0.9922) prédit le segment client pour cibler l'action la plus efficace.</p>
+
+        <h2>Saisie des Données Client (Entrées Scalées)</h2>
+
+        <form id="recoForm">
+            <div class="input-group">
+                <label for="total_delay_min">Délai Total (Scalé)</label>
+                <input type="number" step="0.01" id="total_delay_min" value="5.0" required>
+            </div>
+            <div class="input-group">
+                <label for="avg_perc_score">Score Perceptuel Moyen (Scalé)</label>
+                <input type="number" step="0.01" id="avg_perc_score" value="0.0" required>
+            </div>
+            <div class="input-group">
+                <label for="avg_tech_score">Score Technique Moyen (Scalé)</label>
+                <input type="number" step="0.01" id="avg_tech_score" value="0.0" required>
+            </div>
+            <div class="input-group">
+                <label for="total_points_change">Changement Total de Points (Scalé)</label>
+                <input type="number" step="0.01" id="total_points_change" value="0.0" required>
+            </div>
+            <div class="input-group">
+                <label for="redemption_ratio">Ratio de Rachat (Scalé)</label>
+                <input type="number" step="0.01" id="redemption_ratio" value="-0.5" required>
+            </div>
+            <div class="input-group">
+                <label for="loyalty_tenure_years">Ancienneté Fidélité (Scalée)</label>
+                <input type="number" step="0.01" id="loyalty_tenure_years" value="0.0" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit">Prédire et Recommander</button>
+            </div>
+        </form>
+
+        <div id="resultat">
+            <h2>Fiche de Recommandation (Résultat)</h2>
+            <div class="result-item">
+                <span class="result-label">Cluster Client ID :</span>
+                <span id="cluster_id" class="result-value">En attente de prédiction...</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Action Ciblée :</span>
+                <span id="action_recommandee" class="result-value">---</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Satisfaction Future Estimée :</span>
+                <span id="satisfaction_future" class="result-value">---</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('recoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // 1. Collecter les données du formulaire
+            const data = {
+                total_delay_min: parseFloat(document.getElementById('total_delay_min').value),
+                avg_perc_score: parseFloat(document.getElementById('avg_perc_score').value),
+                avg_tech_score: parseFloat(document.getElementById('avg_tech_score').value),
+                total_points_change: parseFloat(document.getElementById('total_points_change').value),
+                redemption_ratio: parseFloat(document.getElementById('redemption_ratio').value),
+                loyalty_tenure_years: parseFloat(document.getElementById('loyalty_tenure_years').value)
+            };
+
+            // 2. Appel à l'API Flask
+            try {
+                // Assurez-vous que l'adresse et le port correspondent à votre serveur Flask
+                const response = await fetch('http://127.0.0.1:8000/api/recommandation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                // 3. Affichage des résultats
+                if (result.status === 'success') {
+                    document.getElementById('cluster_id').textContent = `${result.cluster_id} (${result.cluster_description.split(' ').pop()})`;
+                    document.getElementById('action_recommandee').textContent = result.action_recommandee;
+                    document.getElementById('satisfaction_future').textContent = `${result.satisfaction_future} / 5.0`;
+                } else {
+                    document.getElementById('cluster_id').textContent = `Erreur : ${result.message}`;
+                    document.getElementById('action_recommandee').textContent = '---';
+                    document.getElementById('satisfaction_future').textContent = '---';
+                }
+
+            } catch (error) {
+                console.error('Erreur de connexion à l\'API:', error);
+                document.getElementById('cluster_id').textContent = 'Erreur: Impossible de connecter au serveur Flask.';
+            }
+        });
+    </script>
+</body>
+</html>

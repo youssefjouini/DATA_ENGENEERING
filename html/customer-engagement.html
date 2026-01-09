@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+    <title>Strengthen Loyalty Cards Analysis and Loyalty | Airline BI</title>
+
+    <meta name="description" content="" />
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+
+    <script src="../assets/vendor/js/helpers.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <style>
+      :root {
+        --az-blue: #0b5ed7;
+        --az-dark: #073a7a;
+        --az-light: #e8f0ff;
+        --muted: #6c757d;
+      }
+      body {
+        background: linear-gradient(135deg, rgba(232, 240, 255, 0.8), rgba(245, 251, 255, 0.8)), url('../assets/img/backgrounds/customer-engagement.jpg') no-repeat center center fixed;
+        background-size: cover;
+      }
+      .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      @media (max-width: 992px) {
+        .chart-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Airplane animations */
+      .floating-airplane {
+        position: absolute;
+        font-size: 2rem;
+        color: var(--az-blue);
+        opacity: 0.3;
+        animation: float 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .floating-airplane:nth-child(1) {
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .floating-airplane:nth-child(2) {
+        top: 40%;
+        right: 15%;
+        animation-delay: 2s;
+      }
+      .floating-airplane:nth-child(3) {
+        top: 60%;
+        left: 20%;
+        animation-delay: 4s;
+      }
+      .floating-airplane:nth-child(4) {
+        top: 80%;
+        right: 10%;
+        animation-delay: 1s;
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+      }
+      .highlight-card {
+        position: relative;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+      .highlight-card:hover {
+        transform: translateY(-5px);
+      }
+      .highlight-card i {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Floating airplanes for animation -->
+    <i class="bx bx-plane floating-airplane"></i>
+    <i class="bx bx-plane floating-airplane"></i>
+    <i class="bx bx-plane floating-airplane"></i>
+    <i class="bx bx-plane floating-airplane"></i>
+
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <!-- Menu (exact same as index) -->
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo">
+            <a href="index.html" class="app-brand-link">
+              <span class="app-brand-logo demo">
+                <img src="../assets/logo.png" alt="AZ Airlines" style="height:40px; width:auto; object-fit:contain;" />
+              </span>
+              <span class="app-brand-text demo menu-text fw-bolder ms-2">AZ Airlines</span>
+            </a>
+
+            <a href="javascript:void(0);" class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1">
+            <!-- Dashboards -->
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div data-i18n="Dashboards">Dashboards</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item"><a href="index.html" class="menu-link"><div>In-Flight Experience</div></a></li>
+                <li class="menu-item"><a href="operations.html" class="menu-link"><div>Operations</div></a></li>
+                <li class="menu-item"><a href="customer-engagement.html" class="menu-link"><div>Loyalty Cards Analysis</div></a></li>
+                <li class="menu-item"><a href="personalization.html" class="menu-link"><div>Personalization</div></a></li>
+                <li class="menu-item"><a href="customer-communication.html" class="menu-link"><div>Customer Communication</div></a></li>
+                <li class="menu-item"><a href="churn-retention.html" class="menu-link"><div>Churn &amp; Retention</div></a></li>
+                <li class="menu-item"><a href="service_satisfaction.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+              </ul>
+            </li>
+
+            <!-- Machine Learning -->
+            <li class="menu-header small text-uppercase"><span class="menu-header-text">Machine Learning</span></li>
+            <li class="menu-item"><a href="in-flight-ml.html" class="menu-link"><div>In-Flight Experience ML</div></a></li>
+            <li class="menu-item"><a href="delay-prediction.html" class="menu-link"><div>Delay Prediction</div></a></li>
+            <li class="menu-item"><a href="customer-segmentation.html" class="menu-link"><div>Customer Segmentation and Prediction</div></a></li>
+            <li class="menu-item"><a href="personalization-ml.html" class="menu-link"><div>Service Personalization ML</div></a></li>
+            <li class="menu-item"><a href="communication-ml.html" class="menu-link"><div>Customer Communication ML</div></a></li>
+            <li class="menu-item"><a href="churn-prediction.html" class="menu-link"><div>Churn Prediction</div></a></li>
+            <li class="menu-item"><a href="absa.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+
+            <!-- Tables -->
+            <li class="menu-header small text-uppercase"><span class="menu-header-text">Tables</span></li>
+            <li class="menu-item">
+              <a href="datatables.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-table"></i>
+                <div data-i18n="Tables">Datatables</div>
+              </a>
+            </li>
+
+          </ul>
+        </aside>
+
+        <div class="layout-page">
+          <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+              <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+            </div>
+
+            <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+              <!-- Search -->
+              <div class="navbar-nav align-items-center">
+                <div class="nav-item d-flex align-items-center">
+                  <i class="bx bx-search fs-4 lh-0"></i>
+                  <input type="text" class="form-control border-0 shadow-none" placeholder="Search..." aria-label="Search..." />
+                </div>
+              </div>
+              <!-- /Search -->
+
+              <ul class="navbar-nav flex-row align-items-center ms-auto">
+                <li class="nav-item lh-1 me-3">
+                  <a class="github-button" href="https://github.com/themeselection/sneat-html-admin-template-free" data-icon="octicon-star" data-size="large" data-show-count="true">Star</a>
+                </li>
+
+                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                  <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                    <div class="avatar avatar-online"><img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="#">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div>
+                          <div class="flex-grow-1"><span class="fw-semibold d-block">John Doe</span><small class="text-muted">Admin</small></div>
+                        </div>
+                      </a>
+                    </li>
+                    <li><div class="dropdown-divider"></div></li>
+                    <li><a class="dropdown-item" href="#"><i class="bx bx-user me-2"></i><span class="align-middle">My Profile</span></a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bx bx-cog me-2"></i><span class="align-middle">Settings</span></a></li>
+                    <li><a class="dropdown-item" href="#"><span class="d-flex align-items-center align-middle"><i class="flex-shrink-0 bx bx-credit-card me-2"></i><span class="flex-grow-1 align-middle">Billing</span><span class="flex-shrink-0 badge badge-center rounded-pill bg-danger w-px-20 h-px-20">4</span></span></a></li>
+                    <li><div class="dropdown-divider"></div></li>
+                    <li><a class="dropdown-item" href="auth-login-basic.html"><i class="bx bx-power-off me-2"></i><span class="align-middle">Log Out</span></a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="content-wrapper">
+            <div class="container-xxl flex-grow-1 container-p-y">
+                <div class="col-12 mb-4">
+                  <div class="welcome-banner" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:8px;background:linear-gradient(90deg,var(--az-light),#ffffff);">
+                    <div style="flex:1">
+                      <h3 style="margin:0;color:var(--az-dark);">Loyalty Cards Analysis</h3>
+                      <p style="margin:4px 0 0;color:var(--muted)">An overview of loyalty, trends, and customer value.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 mb-4">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5 class="card-title mb-0">Power BI Loyalty Cards Analysis Dashboard</h5>
+                    </div>
+                    <div class="card-body">
+                      <div class="powerbi-container" style="position: relative; height: 600px; width: 100%;">
+                        <iframe width="100%" height="100%" src="https://app.powerbi.com/reportEmbed?reportId=bec2144d-974b-4c5e-bfd8-75550570196f&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" frameborder="0" allowFullScreen="true" style="border-radius: 8px;"></iframe>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card-title d-flex align-items-start justify-content-between">
+                                    <div class="avatar flex-shrink-0">
+                                        <i class="bx bx-user-check bx-lg" style="color: var(--az-blue);"></i>
+                                    </div>
+                                </div>
+                                <span class="fw-semibold d-block mb-1">Active Frequent Flyers</span>
+                                <h3 class="card-title mb-2" id="activeFlyers">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-9 col-md-6 col-sm-12 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Top Engaged Customers</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive text-nowrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Loyalty Number</th>
+                                                <th>Loyalty Card</th>
+                                                <th>CLV</th>
+                                                <th>Enrollment</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="table-border-bottom-0" id="top-engaged-customers"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                  <div class="card"><div class="card-body"><h5 class="card-title mb-3">Engagement Trend</h5><button class="btn btn-primary btn-sm" onclick="toggleStats('engagementChart')">Afficher Statistiques</button><div id="engagementChart" style="min-height:250px;"></div><div id="engagementChart-stats" style="display:none;"></div></div></div>
+                  <div class="card"><div class="card-body"><h5 class="card-title mb-3">Superior Cards Overview</h5><button class="btn btn-primary btn-sm" onclick="toggleStats('cardOverviewChart')">Afficher Statistiques</button><div id="cardOverviewChart" style="min-height:250px;"></div><div id="cardOverviewChart-stats" style="display:none;"></div></div></div>
+                  <div class="card"><div class="card-body"><h5 class="card-title mb-3">Enrollment Trends</h5><button class="btn btn-primary btn-sm" onclick="toggleStats('enrollmentLineChart')">Afficher Statistiques</button><div id="enrollmentLineChart" style="min-height:250px;"></div><div id="enrollmentLineChart-stats" style="display:none;"></div></div></div>
+                  <div class="card"><div class="card-body"><h5 class="card-title mb-3">Card Type Distribution</h5><button class="btn btn-primary btn-sm" onclick="toggleStats('cardTypeDonutChart')">Afficher Statistiques</button><div id="cardTypeDonutChart" style="min-height:250px;"></div><div id="cardTypeDonutChart-stats" style="display:none;"></div></div></div>
+                  <div class="card"><div class="card-body"><h5 class="card-title mb-3">Card Enrollment Over Time</h5><button class="btn btn-primary btn-sm" onclick="toggleStats('enrollmentBarChart')">Afficher Statistiques</button><div id="enrollmentBarChart" style="min-height:250px;"></div><div id="enrollmentBarChart-stats" style="display:none;"></div></div></div>
+                  <div class="card"><div class="card-body"><h5 class="card-title mb-3">Loyalty Cards Analysis Trends</h5><button class="btn btn-primary btn-sm" onclick="toggleStats('engagementLineChart')">Afficher Statistiques</button><div id="engagementLineChart" style="min-height:250px;"></div><div id="engagementLineChart-stats" style="display:none;"></div></div></div>
+                </div>
+
+                <div class="carousel-section" style="margin-top: 2rem;">
+                  <h4 style="text-align: center; margin-bottom: 2rem; color: var(--az-dark);">Animated Loyalty Cards Analysis Highlights</h4>
+                  <div id="highlightsCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                      <div class="carousel-item active">
+                        <div class="highlight-card text-center">
+                          <i class="bx bx-plane-take-off" style="font-size: 2rem; color: var(--az-blue); margin-bottom: 1rem;"></i>
+                          <h6>Premium Loyalty Program</h6>
+                          <p>Our top-tier customers have increased their flight frequency by 35% this year, showcasing the success of our personalized rewards system.</p>
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="highlight-card text-center">
+                          <i class="bx bx-heart" style="font-size: 2rem; color: var(--az-blue); margin-bottom: 1rem;"></i>
+                          <h6>Customer Satisfaction</h6>
+                          <p>95% of our engaged customers report high satisfaction levels, with personalized services and seamless booking experiences.</p>
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="highlight-card text-center">
+                          <i class="bx bx-trending-up" style="font-size: 2rem; color: var(--az-blue); margin-bottom: 1rem;"></i>
+                          <h6>Growth Metrics</h6>
+                          <p>Customer Lifetime Value has grown by 28% among our most engaged segments, driving sustainable business growth.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#highlightsCarousel" data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#highlightsCarousel" data-bs-slide="next">
+                      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                </div>
+
+            <footer class="content-footer footer bg-footer-theme"><div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column"><div class="mb-2 mb-md-0"> 2023, made with ❤️ by <a href="https://themeselection.com" target="_blank" class="footer-link fw-bolder">ThemeSelection</a></div><div><a href="https://themeselection.com/license/" class="footer-link me-4" target="_blank">License</a><a href="https://themeselection.com/" target="_blank" class="footer-link me-4">More Themes</a><a href="https://themeselection.com/demo/sneat-bootstrap-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a><a href="https://github.com/themeselection/sneat-html-admin-template-free/issues" target="_blank" class="footer-link me-4">Support</a></div></div></footer>
+
+            <div class="content-backdrop fade"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+
+    <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../assets/vendor/js/bootstrap.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="../assets/vendor/js/menu.js"></script>
+    <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboards-analytics.js"></script>
+
+    <script>
+      // Function to toggle stats display
+      function toggleStats(chartId) {
+        const statsDiv = document.getElementById(chartId + '-stats');
+        if (statsDiv.style.display === 'none' || statsDiv.style.display === '') {
+          statsDiv.style.display = 'block';
+        } else {
+          statsDiv.style.display = 'none';
+        }
+      }
+
+      if (window.Worker) {
+        const myWorker = new Worker("/assets/js/worker.js");
+        const chartQueue = [];
+        let isRendering = false;
+
+        // Define a modern, airline-themed color palette
+        const airlineColors = {
+          primary: '#0b5ed7',
+          dark: '#073a7a',
+          accent: '#FF7A00',
+          complimentary: ['#0b5ed7', '#073a7a', '#FF7A00']
+        };
+
+        function renderNextChart() {
+          if (chartQueue.length === 0) {
+            isRendering = false;
+            return;
+          }
+
+          isRendering = true;
+          const { chartId, payload } = chartQueue.shift();
+
+          switch (chartId) {
+            case 'activeFlyers':
+              document.getElementById('activeFlyers').innerText = payload.toLocaleString();
+              break;
+            case 'top3':
+              const tbody = document.querySelector('#top-engaged-customers');
+              if (tbody) {
+                tbody.innerHTML = payload.map(d => `
+                  <tr>
+                    <td>${d['Loyalty Number'] || 'N/A'}</td>
+                    <td>${d['Loyalty Card'] || 'N/A'}</td>
+                    <td>${d.CLV || '0'}</td>
+                    <td>${d['Enrollment Year'] || 'N/A'}-${d['Enrollment Month'] || 'N/A'}</td>
+                  </tr>
+                `).join('');
+              }
+              break;
+            case 'engagementChart':
+              var engagementOptions = {
+                series: payload.series,
+                chart: { type: 'area', height: 260, toolbar: { show: false } },
+                stroke: { curve: 'smooth', width: 3 },
+                colors: [airlineColors.primary],
+                fill: {
+                    type: "gradient",
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.7,
+                        opacityTo: 0.3,
+                        stops: [0, 90, 100]
+                    }
+                },
+                xaxis: { categories: payload.categories },
+                legend: { position: 'top' },
+                tooltip: { shared: true, intersect: false }
+              };
+              new ApexCharts(document.querySelector('#engagementChart'), engagementOptions).render();
+              document.getElementById('engagementChart-stats').innerHTML = `<p>Moyenne CLV: ${payload.stats.mean.toFixed(2)}</p><p>Max CLV: ${payload.stats.max.toFixed(2)}</p><p>Min CLV: ${payload.stats.min.toFixed(2)}</p>`;
+              break;
+            case 'cardOverviewChart':
+              const cardOverviewOptions = {
+                series: payload.series,
+                chart: { type: 'donut', height: 250 },
+                labels: payload.labels,
+                colors: airlineColors.complimentary,
+                legend: { position: 'bottom' },
+                plotOptions: {
+                  pie: {
+                    donut: {
+                      labels: {
+                        show: true,
+                        total: {
+                          show: true,
+                          label: 'Total',
+                          formatter: function (w) {
+                            return w.globals.seriesTotals.reduce((a, b) => a + b, 0)
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              };
+              new ApexCharts(document.querySelector('#cardOverviewChart'), cardOverviewOptions).render();
+              document.getElementById('cardOverviewChart-stats').innerHTML = `<p>Total Customers: ${payload.stats.total}</p><p>Most Popular Card: ${payload.stats.popular}</p>`;
+              break;
+            case 'enrollmentLineChart':
+              const enrollmentLineOptions = {
+                series: payload.series,
+                chart: { type: 'line', height: 250, toolbar: { show: false } },
+                stroke: { curve: 'smooth', width: 3 },
+                colors: [airlineColors.accent],
+                markers: { size: 5 },
+                xaxis: { categories: payload.categories },
+                legend: { position: 'top' },
+              };
+              new ApexCharts(document.querySelector('#enrollmentLineChart'), enrollmentLineOptions).render();
+              document.getElementById('enrollmentLineChart-stats').innerHTML = `<p>Total Enrollments: ${payload.stats.total}</p><p>Peak Year: ${payload.stats.peak}</p>`;
+              break;
+            case 'cardTypeDonutChart':
+              const cardTypeDonutOptions = {
+                series: payload.series,
+                chart: { type: 'donut', height: 250 },
+                labels: payload.labels,
+                colors: airlineColors.complimentary.slice().reverse(),
+                legend: { position: 'bottom' }
+              };
+              new ApexCharts(document.querySelector('#cardTypeDonutChart'), cardTypeDonutOptions).render();
+              document.getElementById('cardTypeDonutChart-stats').innerHTML = `<p>Total Customers: ${payload.stats.total}</p><p>Most Popular Card: ${payload.stats.popular}</p>`;
+              break;
+            case 'enrollmentBarChart':
+              const enrollmentBarOptions = {
+                series: payload.series,
+                chart: { type: 'bar', height: 250, toolbar: { show: false } },
+                plotOptions: { bar: { borderRadius: 4, horizontal: true, } },
+                colors: [airlineColors.dark],
+                xaxis: { categories: payload.categories },
+                legend: { position: 'top' },
+              };
+              new ApexCharts(document.querySelector('#enrollmentBarChart'), enrollmentBarOptions).render();
+              document.getElementById('enrollmentBarChart-stats').innerHTML = `<p>Total Enrollments: ${payload.stats.total}</p><p>Peak Year: ${payload.stats.peak}</p>`;
+              break;
+            case 'engagementLineChart':
+              const engagementLineOptions = {
+                series: payload.series,
+                chart: { type: 'line', height: 250, toolbar: { show: false } },
+                stroke: { curve: 'smooth', width: 3 },
+                colors: [airlineColors.accent],
+                markers: { size: 5 },
+                xaxis: { categories: payload.categories },
+                legend: { position: 'top' },
+              };
+              new ApexCharts(document.querySelector('#engagementLineChart'), engagementLineOptions).render();
+              document.getElementById('engagementLineChart-stats').innerHTML = `<p>Moyenne CLV: ${payload.stats.mean.toFixed(2)}</p><p>Max CLV: ${payload.stats.max.toFixed(2)}</p><p>Min CLV: ${payload.stats.min.toFixed(2)}</p>`;
+              break;
+          }
+
+          // Render the next chart after a short delay
+          setTimeout(renderNextChart, 100);
+        }
+
+        myWorker.onmessage = function(e) {
+          chartQueue.push(e.data);
+          if (!isRendering) {
+            renderNextChart();
+          }
+        }
+      } else {
+        console.log('Your browser does not support Web Workers.');
+      }
+
+      // Handle loyalty prediction form (simulated)
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('predictForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          // Simulate prediction result
+          const simulatedResult = {
+            prediction: 'Loyal',
+            probability: 0.75
+          };
+          document.getElementById('predictResult').innerHTML = '<p>Prediction: ' + simulatedResult.prediction + '</p><p>Probability: ' + simulatedResult.probability + '</p>';
+          document.getElementById('predictResult').style.display = 'block';
+        });
+      });
+    </script>
+
+
+
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+  </body>

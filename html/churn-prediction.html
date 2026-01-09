@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Churn Prediction | Airline ML</title>
+
+  <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+</head>
+
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Sidebar -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="index.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <img src="../assets/logo.png" style="height:40px;" />
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2">AZ Airlines</span>
+          </a>
+
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+
+          <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-home-circle"></i>
+              <div>Dashboards</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="index.html" class="menu-link"><div>In-Flight Experience</div></a></li>
+              <li class="menu-item"><a href="operations.html" class="menu-link"><div>Operations</div></a></li>
+              <li class="menu-item"><a href="customer-engagement.html" class="menu-link"><div>Loyalty Cards Analysis</div></a></li>
+              <li class="menu-item"><a href="personalization.html" class="menu-link"><div>Personalization</div></a></li>
+              <li class="menu-item"><a href="customer-communication.html" class="menu-link"><div>Customer Communication</div></a></li>
+              <li class="menu-item"><a href="churn-retention.html" class="menu-link"><div>Churn & Retention</div></a></li>
+              <li class="menu-item"><a href="service_satisfaction.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+            </ul>
+          </li>
+
+          <li class="menu-header small text-uppercase"><span>Machine Learning</span></li>
+          <li class="menu-item"><a href="in-flight-ml.html" class="menu-link"><div>In-Flight Experience ML</div></a></li>
+          <li class="menu-item"><a href="delay-prediction.html" class="menu-link"><div>Delay Prediction</div></a></li>
+          <li class="menu-item"><a href="customer-segmentation.html" class="menu-link"><div>Customer Segmentation</div></a></li>
+          <li class="menu-item"><a href="personalization-ml.html" class="menu-link"><div>Service Personalization ML</div></a></li>
+          <li class="menu-item"><a href="communication-ml.html" class="menu-link"><div>Customer Communication ML</div></a></li>
+          <li class="menu-item"><a href="churn-prediction.html" class="menu-link"><div>Churn Prediction</div></a></li>
+          <li class="menu-item"><a href="absa.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+
+          <li class="menu-header small text-uppercase"><span>Tables</span></li>
+          <li class="menu-item">
+            <a href="tables-basic.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-table"></i>
+              <div>Datatables</div>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Page -->
+      <div class="layout-page">
+
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached bg-navbar-theme">
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="text" class="form-control border-0 shadow-none" placeholder="Search..." />
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Content -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <h1 class="mb-3">Churn Prediction</h1>
+            <p class="text-muted">
+              Predicting customer churn risk based on loyalty, engagement and experience indicators.
+            </p>
+
+            <div class="row mt-4">
+              <div class="col-lg-8">
+                <div class="card">
+                  <h5 class="card-header">Customer Information</h5>
+
+                  <div class="card-body">
+                    <form id="churnForm" class="row g-3">
+
+                      <div class="col-md-4">
+                        <label class="form-label">Age</label>
+                        <input type="number" id="Age" class="form-control" required>
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Gender</label>
+                        <select id="gender" class="form-select">
+                          <option value="1">Male</option>
+                          <option value="0">Female</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Flight Distance</label>
+                        <input type="number" id="FlightDistance" class="form-control">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Total Delay Minutes</label>
+                        <input type="number" id="TotalDelayMinutes" class="form-control">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Points Net Change</label>
+                        <input type="number" id="PointsNetChange" class="form-control">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Loyalty Tenure (Years)</label>
+                        <input type="number" id="LoyaltyTenureYears" class="form-control">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">CLV Index</label>
+                        <input type="number" step="0.1" id="CLV_Index" class="form-control">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Check-In Service (1–5)</label>
+                        <input type="number" min="1" max="5" id="CheckInService" class="form-control">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label">Satisfaction (1–5)</label>
+                        <input type="number" min="1" max="5" id="satisfaction" class="form-control">
+                      </div>
+
+                      <div class="col-md-6">
+                        <label class="form-label">Travel Class</label>
+                        <select id="travelClass" class="form-select">
+                          <option value="Eco">Economy</option>
+                          <option value="Business">Business</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label class="form-label">Type of Travel</label>
+                        <select id="travelType" class="form-select">
+                          <option value="Personal">Personal</option>
+                          <option value="Business">Business</option>
+                        </select>
+                      </div>
+
+                      <div class="col-12 text-end">
+                        <button id="predictBtn" type="submit" class="btn btn-danger">
+                          Predict Churn
+                        </button>
+                      </div>
+
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card bg-label-info">
+                  <div class="card-body">
+                    <h5>How it works</h5>
+                    <p>
+                      Evaluates churn probability based on loyalty behavior, service quality and customer engagement to support proactive retention actions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-5">
+  <div class="col-12">
+    <h2 class="mt-5">Customer Segmentation</h2> 
+    <div id="clusterPlot" style="width: 100%; height: 600px;"></div>
+
+    <!-- Card détaillée pour cluster -->
+    <div id="clusterDetails" class="card mt-3 p-3" style="display:none;">
+      <div class="card-header">
+        <h5 id="clusterName"></h5>
+        <span id="clusterBadge" class="badge bg-primary"></span>
+      </div>
+      <div class="card-body">
+        <p id="clusterDesc"></p>
+        <p><strong>Churn Mean:</strong> <span id="clusterChurn"></span></p>
+        <p><strong>Cluster Size:</strong> <span id="clusterSize"></span> clients</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+            <footer class="content-footer footer bg-footer-theme mt-4">
+              <div class="container-xxl d-flex justify-content-between py-2">
+                <span>© <script>document.write(new Date().getFullYear());</script> AZ Airlines</span>
+              </div>
+            </footer>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="layout-overlay layout-menu-toggle"></div>
+
+    <!-- Result Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Result</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body" id="modalContent"></div>
+
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<script>
+const API_URL = "http://127.0.0.1:3000";
+const predictBtn = document.getElementById("predictBtn");
+async function loadClusters() {
+  try {
+    const res = await fetch("http://127.0.0.1:3000/clusters_data");
+    const data = await res.json();
+
+    // Identifier tous les clusters
+    const clusters = [...new Set(data.map(d => d.cluster))];
+
+    const traces = clusters.map(c => {
+      const clusterData = data.filter(d => d.cluster === c);
+      return {
+        x: clusterData.map(d => d.x),
+        y: clusterData.map(d => d.y),
+        text: clusterData.map(d => {
+          const clv = d.CLV !== undefined ? d.CLV : 'N/A';
+          return `CLV: ${clv}<br>Cluster: ${c === -1 ? 'Outlier' : c}`;
+        }),
+        mode: 'markers',
+        type: 'scatter',
+        name: c === -1 ? 'Outliers' : `Cluster ${c}`,
+        marker: {
+          size: 10,
+          color: c === -1 ? 'red' : undefined
+        }
+      };
+    });
+
+    const layout = {
+      title: "Customer Segmentation",
+      hovermode: "closest",
+      xaxis: { title: "PCA 1" },
+      yaxis: { title: "PCA 2" }
+    };
+
+    Plotly.newPlot("clusterPlot", traces, layout);
+
+    const clusterPlotDiv = document.getElementById('clusterPlot');
+    clusterPlotDiv.on('plotly_click', async function(event){
+      const point = event.points[0];
+      const clusterId = clusters[point.curveNumber];
+      const clusterData = data.filter(d => d.cluster === clusterId);
+
+      // Fetch cluster info depuis backend
+      const infoRes = await fetch(`http://127.0.0.1:3000/cluster_info/${clusterId}`);
+      const info = await infoRes.json();
+
+      // Affichage des détails
+      document.getElementById('clusterName').innerText = info.name;
+      document.getElementById('clusterBadge').innerText = clusterId === -1 ? 'Outliers' : `#${clusterId}`;
+      document.getElementById('clusterDesc').innerText = info.description || 'Description non disponible';
+      document.getElementById('clusterChurn').innerText = info.churn_mean !== null ? info.churn_mean : 'N/A';
+      document.getElementById('clusterSize').innerText = clusterData.length;
+
+      document.getElementById('clusterDetails').style.display = 'block';
+    });
+
+  } catch (err) {
+    console.error("Error loading clusters:", err);
+  }
+}
+
+loadClusters();
+
+function buildPayload() {
+  return {
+    gender: +gender.value,
+    TotalDelayMinutes: +TotalDelayMinutes.value || 0,
+    PointsNetChange: +PointsNetChange.value || 0,
+    LoyaltyTenureYears: +LoyaltyTenureYears.value || 0,
+    Age: +Age.value,
+    CLV_Index: +CLV_Index.value || 0,
+    FlightDistance: +FlightDistance.value || 0,
+    CheckInService: +CheckInService.value || 0,
+    satisfaction: +satisfaction.value || 0,
+
+    class_Eco: travelClass.value === "Eco" ? 1 : 0,
+    class_Business: travelClass.value === "Business" ? 1 : 0,
+
+    TypeOfTravel_Personal: travelType.value === "Personal" ? 1 : 0,
+    TypeOfTravel_Business: travelType.value === "Business" ? 1 : 0
+  };
+}
+document.getElementById("churnForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  predictBtn.disabled = true;
+  predictBtn.innerHTML = "Predicting...";
+
+  try {
+    const res = await fetch(API_URL + "/predict_churn", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(buildPayload())
+    });
+
+    const d = await res.json();
+    if (d.error) throw new Error(d.error);
+
+    // Générer le HTML avec conseils
+    const adviceHTML = d.advice.length > 0 
+      ? "<ul>" + d.advice.map(a => `<li>${a}</li>`).join("") + "</ul>" 
+      : "<p>Aucun conseil particulier pour ce client.</p>";
+
+    modalContent.innerHTML = `
+      <h4 class="text-${d.prediction === 1 ? 'danger' : 'success'}">
+        ${d.decision}
+      </h4>
+      <p><strong>Churn Probability:</strong> ${(d.probability*100).toFixed(2)}%</p>
+      <h5>Recommended Actions:</h5>
+      ${adviceHTML}
+    `;
+
+  } catch (err) {
+    modalContent.innerHTML = `
+      <h4 class="text-danger">Error</h4>
+      <p>${err.message}</p>
+      <p>Make sure Flask backend is running.</p>
+    `;
+  }
+
+  new bootstrap.Modal(resultModal).show();
+  predictBtn.disabled = false;
+  predictBtn.innerHTML = "Predict Churn";
+});
+
+</script>
+
+    <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../assets/vendor/js/bootstrap.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="../assets/vendor/js/menu.js"></script>
+    <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboards-analytics.js"></script>
+
+
+
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  </body>
+</html>

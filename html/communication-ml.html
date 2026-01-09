@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+    <title>Communication ML | Airline ML</title>
+
+    <meta name="description" content="" />
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+
+    <script src="../assets/vendor/js/helpers.js"></script>
+    <script src="../assets/js/config.js"></script>
+     <meta charset="UTF-8">
+    <title>Système de Recommandation Client - AIRLINE DASHBOARD</title>
+    <style>
+        /* Couleurs et Typographie Aérienne */
+        :root {
+            --color-primary: #005A9C; /* Bleu Marine Profond (Confiance) */
+            --color-secondary: #00AEEF; /* Bleu Ciel (Voyage) */
+            --color-background: #F8F9FA; /* Gris Clair, Propre */
+            --color-success: #28A745;
+            --color-warning: #FFC107;
+            --color-danger: #DC3545;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--color-background); 
+            color: #333; 
+            padding: 40px 20px; 
+            line-height: 1.6;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: auto; 
+            background: white; 
+            padding: 30px 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+            border-top: 5px solid var(--color-primary); /* Bandeau bleu marine */
+        }
+
+        /* En-têtes */
+        h1 { 
+            color: var(--color-primary); 
+            font-size: 2.2em; 
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        h2 { 
+            color: var(--color-secondary); 
+            font-size: 1.5em; 
+            border-bottom: 1px solid #EEE;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        /* Formulaire */
+        #recoForm {
+            background-color: #f0f8ff; /* Très léger bleu pour les inputs */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group label { 
+            display: block; 
+            font-weight: 600; 
+            color: var(--color-primary);
+            margin-bottom: 3px;
+        }
+        .input-group input { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #CCC; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            border-color: var(--color-secondary);
+            outline: none;
+        }
+        .form-actions {
+            grid-column: 1 / 3; /* Le bouton prend toute la largeur */
+            text-align: center;
+        }
+        button { 
+            padding: 12px 30px; 
+            background-color: var(--color-primary); 
+            color: white; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #004780;
+            transform: translateY(-1px);
+        }
+
+        /* Zone de Résultat (Fiche Client) */
+        #resultat { 
+            margin-top: 25px; 
+            padding: 25px; 
+            border: 2px solid var(--color-secondary); 
+            border-radius: 10px; 
+            background-color: #FFFFFF;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #EEE;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label { font-weight: 600; color: var(--color-primary); }
+        .result-value { font-weight: bold; font-size: 1.1em; }
+        
+        /* Styles spécifiques aux résultats */
+        #cluster_id { color: var(--color-primary); }
+        #action_recommandee { 
+            color: var(--color-success); /* L'action est une solution positive */
+            font-size: 1.2em;
+        }
+        #satisfaction_future { 
+            color: var(--color-warning); 
+            font-size: 1.2em;
+        }
+
+    </style>
+  </head>
+
+  <body>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <!-- Menu -->
+
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo">
+            <a href="index.html" class="app-brand-link">
+              <span class="app-brand-logo demo">
+                <img src="../assets/logo.png" alt="AZ Airlines" style="height:40px; width:auto; object-fit:contain;" />
+              </span>
+              <span class="app-brand-text demo menu-text fw-bolder ms-2">AZ Airlines</span>
+            </a>
+
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1">
+            <!-- Dashboards -->
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div data-i18n="Dashboards">Dashboards</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item"><a href="index.html" class="menu-link"><div>In-Flight Experience</div></a></li>
+                <li class="menu-item"><a href="operations.html" class="menu-link"><div>Operations</div></a></li>
+                <li class="menu-item"><a href="customer-engagement.html" class="menu-link"><div>Loyalty Cards Analysis</div></a></li>
+                <li class="menu-item"><a href="personalization.html" class="menu-link"><div>Personalization</div></a></li>
+                <li class="menu-item"><a href="customer-communication.html" class="menu-link"><div>Customer Communication</div></a></li>
+                <li class="menu-item"><a href="churn-retention.html" class="menu-link"><div>Churn &amp; Retention</div></a></li>
+                <li class="menu-item"><a href="service_satisfaction.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+              </ul>
+            </li>
+
+            <!-- Machine Learning -->
+            <li class="menu-header small text-uppercase"><span class="menu-header-text">Machine Learning</span></li>
+            <li class="menu-item"><a href="in-flight-ml.html" class="menu-link"><div>In-Flight Experience ML</div></a></li>
+            <li class="menu-item"><a href="delay-prediction.html" class="menu-link"><div>Delay Prediction</div></a></li>
+            <li class="menu-item"><a href="customer-segmentation.html" class="menu-link"><div>Customer Segmentation and Prediction</div></a></li>
+            <li class="menu-item"><a href="personalization-ml.html" class="menu-link"><div>Service Personalization ML</div></a></li>
+            <li class="menu-item"><a href="communication-ml.html" class="menu-link"><div>Customer Communication ML</div></a></li>
+            <li class="menu-item"><a href="churn-prediction.html" class="menu-link"><div>Churn Prediction</div></a></li>
+            <li class="menu-item"><a href="absa.html" class="menu-link"><div>Service Satisfaction</div></a></li>
+
+            <!-- Tables -->
+            <li class="menu-header small text-uppercase"><span class="menu-header-text">Tables</span></li>
+            <li class="menu-item">
+              <a href="tables-basic.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-table"></i>
+                <div data-i18n="Tables">Datatables</div>
+              </a>
+            </li>
+
+          </ul>
+        </aside>
+        <!-- / Sidebar -->
+
+        <div class="layout-page">
+          <!-- Navbar copied from index.html (kept identical) -->
+          <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+              <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                <i class="bx bx-menu bx-sm"></i>
+              </a>
+            </div>
+
+            <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+              <!-- Search -->
+              <div class="navbar-nav align-items-center">
+                <div class="nav-item d-flex align-items-center">
+                  <i class="bx bx-search fs-4 lh-0"></i>
+                  <input type="text" class="form-control border-0 shadow-none" placeholder="Search..." aria-label="Search..." />
+                </div>
+              </div>
+
+              <ul class="navbar-nav flex-row align-items-center ms-auto">
+                <li class="nav-item lh-1 me-3">
+                  <a class="github-button" href="https://github.com/themeselection/sneat-html-admin-template-free" data-icon="octicon-star" data-size="large" data-show-count="true">Star</a>
+                </li>
+
+                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                  <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                    <div class="avatar avatar-online"><img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="#">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div>
+                          <div class="flex-grow-1"><span class="fw-semibold d-block">John Doe</span><small class="text-muted">Admin</small></div>
+                        </div>
+                      </a>
+                    </li>
+                    <li><div class="dropdown-divider"></div></li>
+                    <li><a class="dropdown-item" href="#"><i class="bx bx-user me-2"></i><span class="align-middle">My Profile</span></a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bx bx-cog me-2"></i><span class="align-middle">Settings</span></a></li>
+                    <li><div class="dropdown-divider"></div></li>
+                    <li><a class="dropdown-item" href="auth-login-basic.html"><i class="bx bx-power-off me-2"></i><span class="align-middle">Log Out</span></a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="content-wrapper">
+            <div class="container-xxl flex-grow-1 container-p-y">
+              <div class="row">
+                <div class="col-12 mb-4">
+                  <h1 class="mb-3">Communication Optimization</h1>
+                  <p class="text-muted">Optimizing the timing and channel for customer messages using interaction signals and campaign history. Inputs: channel engagement, timestamps, user preferences. Outputs: best send time, preferred channel, predicted open rate.</p>
+
+                  <div class="container">
+        <h1>✈️ Tableau de Bord du Système de Recommandation</h1>
+        <p>Le modèle de Régression Logistique (F1: 0.9922) prédit le segment client pour cibler l'action la plus efficace.</p>
+
+        <h2>Saisie des Données Client (Entrées Scalées)</h2>
+
+        <form id="recoForm">
+            <div class="input-group">
+                <label for="total_delay_min">Délai Total (Scalé)</label>
+                <input type="number" step="0.01" id="total_delay_min" value="5.0" required>
+            </div>
+            <div class="input-group">
+                <label for="avg_perc_score">Score Perceptuel Moyen (Scalé)</label>
+                <input type="number" step="0.01" id="avg_perc_score" value="0.0" required>
+            </div>
+            <div class="input-group">
+                <label for="avg_tech_score">Score Technique Moyen (Scalé)</label>
+                <input type="number" step="0.01" id="avg_tech_score" value="0.0" required>
+            </div>
+            <div class="input-group">
+                <label for="total_points_change">Changement Total de Points (Scalé)</label>
+                <input type="number" step="0.01" id="total_points_change" value="0.0" required>
+            </div>
+            <div class="input-group">
+                <label for="redemption_ratio">Ratio de Rachat (Scalé)</label>
+                <input type="number" step="0.01" id="redemption_ratio" value="-0.5" required>
+            </div>
+            <div class="input-group">
+                <label for="loyalty_tenure_years">Ancienneté Fidélité (Scalée)</label>
+                <input type="number" step="0.01" id="loyalty_tenure_years" value="0.0" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit">Prédire et Recommander</button>
+            </div>
+        </form>
+
+        <div id="resultat">
+            <h2>Fiche de Recommandation (Résultat)</h2>
+            <div class="result-item">
+                <span class="result-label">Cluster Client ID :</span>
+                <span id="cluster_id" class="result-value">En attente de prédiction...</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Action Ciblée :</span>
+                <span id="action_recommandee" class="result-value">---</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Satisfaction Future Estimée :</span>
+                <span id="satisfaction_future" class="result-value">---</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../assets/vendor/js/bootstrap.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="../assets/vendor/js/menu.js"></script>
+    <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboards-analytics.js"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var options = {series:[{name:'Open Rate',data:[20,30,40,50,60,45,35]}],chart:{type:'area',height:250},xaxis:{categories:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']}};
+        var chart = new ApexCharts(document.querySelector('#commChart'), options); chart.render();
+      });
+    </script>
+
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+        <script>
+        document.getElementById('recoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // 1. Collecter les données du formulaire
+            const data = {
+                total_delay_min: parseFloat(document.getElementById('total_delay_min').value),
+                avg_perc_score: parseFloat(document.getElementById('avg_perc_score').value),
+                avg_tech_score: parseFloat(document.getElementById('avg_tech_score').value),
+                total_points_change: parseFloat(document.getElementById('total_points_change').value),
+                redemption_ratio: parseFloat(document.getElementById('redemption_ratio').value),
+                loyalty_tenure_years: parseFloat(document.getElementById('loyalty_tenure_years').value)
+            };
+
+            // 2. Appel à l'API Flask
+            try {
+                // Assurez-vous que l'adresse et le port correspondent à votre serveur Flask
+                const response = await fetch('http://127.0.0.1:8000/api/recommandation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                // 3. Affichage des résultats
+                if (result.status === 'success') {
+                    document.getElementById('cluster_id').textContent = `${result.cluster_id} (${result.cluster_description.split(' ').pop()})`;
+                    document.getElementById('action_recommandee').textContent = result.action_recommandee;
+                    document.getElementById('satisfaction_future').textContent = `${result.satisfaction_future} / 5.0`;
+                } else {
+                    document.getElementById('cluster_id').textContent = `Erreur : ${result.message}`;
+                    document.getElementById('action_recommandee').textContent = '---';
+                    document.getElementById('satisfaction_future').textContent = '---';
+                }
+
+            } catch (error) {
+                console.error('Erreur de connexion à l\'API:', error);
+                document.getElementById('cluster_id').textContent = 'Erreur: Impossible de connecter au serveur Flask.';
+            }
+        });
+    </script>
+  </body>
+</html>

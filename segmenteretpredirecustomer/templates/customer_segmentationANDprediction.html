@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation and Prediction and Prediction</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        h2 { color: #555; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        form { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #333; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 12px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background-color: #e9ecef; border-radius: 5px; border-left: 5px solid #007bff; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Segmentation and Prediction and Prediction</h1>
+        <p>This application predicts customer loyalty and segments customers based on their travel profiles and habits.</p>
+
+        <!-- Visualizations Section -->
+        <div class="visualizations-container" style="margin-bottom: 50px;">
+            <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Customer Insights Dashboard</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                <div class="chart-card" style="background: rgba(255, 255, 255, 0.95); border-radius: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 20px;">
+                    <h4 style="color: #333; margin-bottom: 20px; text-align: center;">Transaction Frequency Distribution</h4>
+                    <div id="transactionFrequencyChart" style="height: 300px;"></div>
+                </div>
+                <div class="chart-card" style="background: rgba(255, 255, 255, 0.95); border-radius: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 20px;">
+                    <h4 style="color: #333; margin-bottom: 20px; text-align: center;">Average Service Score by Segment</h4>
+                    <div id="serviceScoreBySegmentChart" style="height: 300px;"></div>
+                </div>
+                <div class="chart-card" style="background: rgba(255, 255, 255, 0.95); border-radius: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 20px;">
+                    <h4 style="color: #333; margin-bottom: 20px; text-align: center;">Customer Lifetime Value Trends</h4>
+                    <div id="clvTrendsChart" style="height: 300px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Button to show forms -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <button id="showFormsBtn" style="padding: 12px 30px; background-color: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">Show Prediction and Segmentation Forms</button>
+        </div>
+
+        <!-- Forms Section (initially hidden) -->
+        <div id="formsSection" style="display: none; text-align: center;">
+            <h2>Loyalty Prediction</h2>
+        <form id="predictForm">
+            <label for="total_points_accumulated">Total Points Accumulated:</label>
+            <input type="number" id="total_points_accumulated" name="total_points_accumulated" required>
+
+            <label for="loyaltytenureyears">Loyalty Tenure Years:</label>
+            <input type="number" id="loyaltytenureyears" name="loyaltytenureyears" required>
+
+            <label for="clv_index">CLV Index:</label>
+            <input type="number" id="clv_index" name="clv_index" required>
+
+            <label for="clv">CLV:</label>
+            <input type="number" id="clv" name="clv" required>
+
+            <label for="salary">Salary:</label>
+            <input type="number" id="salary" name="salary" required>
+
+            <label for="perceivedservicescore">Perceived Service Score:</label>
+            <input type="number" id="perceivedservicescore" name="perceivedservicescore" required>
+
+            <label for="gender">Gender (0=Female, 1=Male):</label>
+            <select id="gender" name="gender" required>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <label for="maritalstatus_Married">Marital Status Married (0=No, 1=Yes):</label>
+            <select id="maritalstatus_Married" name="maritalstatus_Married" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label for="loyaltycard_Star">Loyalty Card Star (0=No, 1=Yes):</label>
+            <select id="loyaltycard_Star" name="loyaltycard_Star" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label for="enrollmenttype_Standard">Enrollment Type Standard (0=No, 1=Yes):</label>
+            <select id="enrollmenttype_Standard" name="enrollmenttype_Standard" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <button type="submit">Predict Loyalty</button>
+        </form>
+        <div id="predictResult" class="result" style="display: none;"></div>
+
+        <h2>Customer Segmentation and Prediction</h2>
+        <form id="segmentForm">
+            <label for="seg_n_transactions">Number of Transactions:</label>
+            <input type="number" id="seg_n_transactions" name="n_transactions" required>
+
+            <label for="seg_clv_index_mean">CLV Index Mean:</label>
+            <input type="number" id="seg_clv_index_mean" name="clv_index_mean" required>
+
+            <label for="seg_service_score_avg_mean">Service Score Avg Mean:</label>
+            <input type="number" id="seg_service_score_avg_mean" name="service_score_avg_mean" required>
+
+            <label for="seg_salary">Salary:</label>
+            <input type="number" id="seg_salary" name="salary" required>
+
+            <label for="seg_loyaltytenureyears">Loyalty Tenure Years:</label>
+            <input type="number" id="seg_loyaltytenureyears" name="loyaltytenureyears" required>
+
+            <label for="seg_clv">CLV:</label>
+            <input type="number" id="seg_clv" name="clv" required>
+
+            <label for="seg_province_freq">Province Frequency:</label>
+            <input type="number" id="seg_province_freq" name="province_freq" required step="0.01">
+
+            <button type="submit">Segment Customer</button>
+        </form>
+        <div id="segmentResult" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('showFormsBtn').addEventListener('click', function() {
+            const formsSection = document.getElementById('formsSection');
+            formsSection.style.display = formsSection.style.display === 'none' ? 'block' : 'none';
+        });
+
+        document.getElementById('predictForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const resultDiv = document.getElementById('predictResult');
+                if (data.error) {
+                    resultDiv.innerHTML = '<p class="error">Error: ' + data.error + '</p>';
+                } else {
+                    resultDiv.innerHTML = '<p>Prediction: ' + data.prediction + '</p><p>Probability: ' + data.probability + '</p>';
+                }
+                resultDiv.style.display = 'block';
+            });
+        });
+
+        document.getElementById('segmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch('/segment', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const resultDiv = document.getElementById('segmentResult');
+                if (data.error) {
+                    resultDiv.innerHTML = '<p class="error">Error: ' + data.error + '</p>';
+                } else {
+                    resultDiv.innerHTML = '<p>Cluster: ' + data.cluster + '</p><p>Cluster Name: ' + data.cluster_name + '</p><button id="predictLoyaltyBtn" onclick="predictLoyalty(' + data.cluster + ')">Predict Loyalty</button>';
+                }
+                resultDiv.style.display = 'block';
+            });
+        });
+
+        function predictLoyalty(cluster) {
+            fetch('/predict_loyalty/' + cluster)
+            .then(response => response.json())
+            .then(data => {
+                const resultDiv = document.getElementById('segmentResult');
+                if (data.error) {
+                    resultDiv.innerHTML += '<p class="error">Error: ' + data.error + '</p>';
+                } else {
+                    resultDiv.innerHTML += '<p>Loyalty Probability: ' + (data.loyalty_probability * 100).toFixed(1) + '%</p><p>Description: ' + data.description + '</p>';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
